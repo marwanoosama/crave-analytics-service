@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: crave-analytics-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      retries: 10
+  rabbitmq:
+    image: rabbitmq:management-alpine
+    container_name: crave-analytics-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5675:5672"
+      - "15675:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10
+  crave-analytics-service:
+    build: .
+    image: crave-analytics-service:latest
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      PORT: 5000
+      ASPNETCORE_ENVIRONMENT: production
+      MONGO_URL: mongodb://mongo:27017
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      CORE_SERVICE_BASE_URL: http://host.docker.internal:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+
+volumes:
+  mongo_data:
+  rabbitmq_data:

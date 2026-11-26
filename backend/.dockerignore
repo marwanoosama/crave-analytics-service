@@ -1,0 +1,9 @@
+bin/
+obj/
+.idea/
+.run/
+docs/
+bruno-collection/
+.env
+.env.*
+*.user
