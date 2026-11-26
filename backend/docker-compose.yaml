@@ -1,3 +1,5 @@
+name: crave-analytics
+
 services:
   mongo:
     image: mongo:8

@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{analyticsBase}}/api/analytics/restaurants/{{restaurantId}}/days?from=2026-11-12&to=2026-11-10
+  url: {{analyticsBase}}/api/analytics/restaurants/{{analyticsRestaurantId}}/days?from={{invertedFrom}}&to={{invertedTo}}
   body: none
   auth: none
 }
