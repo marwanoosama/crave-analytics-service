@@ -37,7 +37,7 @@ services:
       ASPNETCORE_ENVIRONMENT: production
       MONGO_URL: mongodb://mongo:27017
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
-      CORE_SERVICE_BASE_URL: http://host.docker.internal:3000
+      CORE_GRPC_URL: http://host.docker.internal:50051
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

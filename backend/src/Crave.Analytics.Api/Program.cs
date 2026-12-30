@@ -24,11 +24,6 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins(Env.CorsOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 builder.Services.AddMongo();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddHttpClient("core", client =>
-{
-    client.BaseAddress = new Uri(Env.CoreBaseUrl);
-    client.Timeout = TimeSpan.FromSeconds(5);
-});
 builder.Services.AddSingleton<JwtVerifier>();
 builder.Services.AddSingleton<CoreClient>();
 builder.Services.AddSingleton<RbacClient>();

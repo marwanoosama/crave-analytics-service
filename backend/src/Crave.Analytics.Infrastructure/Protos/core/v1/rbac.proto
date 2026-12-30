@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package crave.core.v1;
+
+option csharp_namespace = "Crave.Contracts.Core.V1";
+
+service RbacService {
+  rpc GetPermissionsByRole (GetPermissionsByRoleRequest) returns (GetPermissionsByRoleResponse);
+}
+
+message GetPermissionsByRoleRequest {
+  string role = 1;
+}
+
+message GetPermissionsByRoleResponse {
+  string role = 1;
+  repeated string permissions = 2;
+}

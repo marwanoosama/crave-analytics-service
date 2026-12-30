@@ -15,7 +15,7 @@ public static class Env
     public static string RabbitDlx { get; private set; } = "";
     public static string RabbitDlq { get; private set; } = "";
     public static int RabbitPrefetch { get; private set; }
-    public static string CoreBaseUrl { get; private set; } = "";
+    public static string CoreGrpcUrl { get; private set; } = "";
     public static string CoreInternalApiKey { get; private set; } = "";
     public static int RbacCacheTtlSec { get; private set; }
     public static int EventDedupeTtlDays { get; private set; }
@@ -35,7 +35,7 @@ public static class Env
         RabbitDlx = GetString("RABBITMQ_ORDER_EVENTS_DLX", "order.events.dlx");
         RabbitDlq = GetString("RABBITMQ_ORDER_EVENTS_DLQ", "analytics-service.order-events.dlq");
         RabbitPrefetch = GetInt("RABBITMQ_PREFETCH", 32);
-        CoreBaseUrl = Require("CORE_SERVICE_BASE_URL");
+        CoreGrpcUrl = NormalizeGrpcUrl(GetString("CORE_GRPC_URL", "http://localhost:50051"));
         CoreInternalApiKey = Require("CORE_INTERNAL_API_KEY");
         RbacCacheTtlSec = GetInt("RBAC_CACHE_TTL_SEC", 300);
         EventDedupeTtlDays = GetInt("EVENT_DEDUPE_TTL_DAYS", 7);
@@ -65,4 +65,10 @@ public static class Env
     private static string[] GetList(string name, string fallback) =>
         GetString(name, fallback)
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    private static string NormalizeGrpcUrl(string raw) =>
+        raw.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+        || raw.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+            ? raw
+            : $"http://{raw}";
 }
